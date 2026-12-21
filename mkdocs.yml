@@ -29,20 +29,20 @@ validation:
     not_found: warn
     anchors: warn
 nav:
-  - Главная: index.md
-  - Принципы: principles.md
-  - Читатели и документы: audiences.md
-  - Тон и стиль: tone.md
-  - Термины: terminology.md
-  - Орфография и числа: spelling.md
-  - Структура: structure.md
-  - Markdown: markdown.md
-  - Границы прототипа: product-scope.md
-  - Сообщения и ошибки: messages.md
-  - Шаблоны: templates.md
-  - Доступность текста: accessibility.md
-  - Проверка перед публикацией: checklist.md
-  - Описание продукта: examples/readme-fragment.md
-  - Инструкция по отклику: examples/response-instruction.md
-  - Проверка стайлгайда: examples/validation.md
-  - Внедрение и поддержка: adoption.md
+  - 0. Главная: index.md
+  - 1. Принципы: principles.md
+  - 2. Читатели и документы: audiences.md
+  - 3. Тон и стиль: tone.md
+  - 4. Термины: terminology.md
+  - 5. Орфография и числа: spelling.md
+  - 6. Структура: structure.md
+  - 7. Markdown: markdown.md
+  - 8. Границы прототипа: product-scope.md
+  - 9. Сообщения и ошибки: messages.md
+  - 10. Шаблоны: templates.md
+  - 11. Доступность текста: accessibility.md
+  - 12. Проверка перед публикацией: checklist.md
+  - 13. Описание продукта: examples/readme-fragment.md
+  - 14. Инструкция по отклику: examples/response-instruction.md
+  - 15. Проверка стайлгайда: examples/validation.md
+  - 16. Внедрение и поддержка: adoption.md

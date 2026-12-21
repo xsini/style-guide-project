@@ -22,6 +22,7 @@ def nav_paths(items):
 
 nav = nav_paths(config['nav'])
 errors = []
+rule_ids = {}
 files = list((root / 'docs').rglob('*.md'))
 for file in files:
     rel = file.relative_to(root / 'docs').as_posix()
@@ -31,6 +32,22 @@ for file in files:
     headings = re.findall(r'^# ', prose, flags=re.M)
     if len(headings) != 1:
         errors.append(f'{rel}: expected one H1, found {len(headings)}')
+    # Each rule has a stable heading and positive/negative examples in this order.
+    if rel in {"index.md", "principles.md", "audiences.md", "tone.md", "terminology.md",
+               "spelling.md", "structure.md", "markdown.md", "product-scope.md",
+               "messages.md", "templates.md", "accessibility.md", "adoption.md"}:
+        rules = list(re.finditer(r'^### ([A-Z]+-\d{2,})$', prose, flags=re.M))
+        if not rules:
+            errors.append(f'{rel}: no numbered rules')
+        for rule in rules:
+            rule_id = rule.group(1)
+            if rule_id in rule_ids:
+                errors.append(f'{rel}: duplicate rule ID {rule_id}')
+            rule_ids[rule_id] = rel
+            body = re.split(r'^#{1,3} ', prose[rule.end():], maxsplit=1, flags=re.M)[0]
+            examples = re.findall(r'^\*\*Как (надо|не надо):\*\*\s+\S', body, flags=re.M)
+            if examples != ['надо', 'не надо']:
+                errors.append(f'{rel}: {rule_id} needs correct then incorrect example')
     if rel not in nav:
         errors.append(f'{rel}: missing from nav')
 for rel in nav:
@@ -39,4 +56,4 @@ for rel in nav:
 if errors:
     print('\n'.join(errors))
     sys.exit(1)
-print(f'OK: {len(files)} pages, one H1 per page, all nav targets present')
+print(f'OK: {len(files)} pages, one H1 per page, all nav targets present; {len(rule_ids)} unique rules with paired examples')
